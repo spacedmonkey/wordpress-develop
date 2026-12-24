@@ -84,7 +84,6 @@ class Tests_Meta_wpMetadataLazyloader extends WP_UnitTestCase {
 	public static function data_invalid_object_types() {
 		return array(
 			'post'           => array( 'post' ),
-			'user'           => array( 'user' ),
 			'unknown type'   => array( 'does_not_exist' ),
 			'different case' => array( 'TERM' ),
 			'empty string'   => array( '' ),
@@ -147,6 +146,7 @@ class Tests_Meta_wpMetadataLazyloader extends WP_UnitTestCase {
 			'term'    => array( 'term', 'get_term_metadata' ),
 			'comment' => array( 'comment', 'get_comment_metadata' ),
 			'blog'    => array( 'blog', 'get_blog_metadata' ),
+			'user'    => array( 'user', 'get_user_metadata' ),
 		);
 	}
 
