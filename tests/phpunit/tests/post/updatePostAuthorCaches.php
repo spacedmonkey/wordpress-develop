@@ -67,7 +67,15 @@ class Tests_Post_UpdatePostAuthorCaches extends WP_UnitTestCase {
 			$q->the_post();
 		}
 
-		$this->assertSame( 0, $action->get_call_count(), 'Ensure that user meta are not primed' );
+		/*
+		 * Setting up each post builds a WP_User for its author, and WP_User::init() reads the
+		 * capabilities meta, so the queued user meta is still loaded during the loop. It must be
+		 * loaded once, for every author at the same time.
+		 */
+		$this->assertSame( 1, $action->get_call_count(), 'User meta should be loaded once for all post authors.' );
+
+		$args = $action->get_args();
+		$this->assertSameSets( self::$user_ids, $args[0][1], 'User meta should be loaded for every post author in one batch.' );
 	}
 
 	/**

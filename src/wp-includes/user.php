@@ -1360,7 +1360,7 @@ function update_user_meta( $user_id, $meta_key, $meta_value, $prev_value = '' ) 
 /**
  * Queue user meta for lazy-loading.
  *
- * @since 6.9.0
+ * @since 7.3.0
  *
  * @param int[] $user_ids List of user IDs.
  */
